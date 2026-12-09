@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E6B55">
+<meta name="description" content="Mon budget perso : reste à vivre, dictée des dépenses, prévision. Les données restent sur le téléphone.">
+<title>Budget</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <section id="v-mois" class="view" aria-label="Mois"></section>
+  <section id="v-prev" class="view" aria-label="Prévision" hidden></section>
+  <section id="v-reg" class="view" aria-label="Réglages et données" hidden></section>
+</main>
+
+<nav class="tabbar" aria-label="Navigation">
+  <button type="button" data-go="mois" class="tab">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
+    <span>Mois</span>
+  </button>
+  <button type="button" id="fab" class="fab" aria-label="Dicter une dépense (appui long : clavier)">
+    <span class="fab-in"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></span>
+    <span>Dicter</span>
+  </button>
+  <button type="button" data-go="prev" class="tab">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+    <span>Prévision</span>
+  </button>
+</nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<div id="sheet-wrap" class="sheet-wrap" hidden>
+  <div class="sheet-bg" data-act="close-sheet"></div>
+  <div id="sheet" class="sheet" role="dialog" aria-modal="true"></div>
+</div>
+
+<input type="file" id="file-in" accept=".json,application/json" hidden>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
